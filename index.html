@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief — UNHCR</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0e0e;
+  --cream:#f0ede6;
+  --gold:#c9a84c;
+  --muted:#888;
+  --rule:#2a2a2a;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;
+  background:rgba(14,14,14,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-brand{
+  font-family:'Playfair Display',serif;
+  font-size:18px;letter-spacing:0.06em;color:var(--cream);
+}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{
+  font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--cream);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 48px 72px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 60% 40%, #1a2535 0%, #0e0e0e 70%);
+  z-index:0;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  z-index:0;
+}
+.hero-content{position:relative;z-index:2;max-width:780px;}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:40px;height:1px;background:var(--gold);
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,7vw,88px);
+  font-weight:700;
+  line-height:1.0;
+  letter-spacing:-0.02em;
+  color:var(--cream);
+  margin-bottom:24px;
+}
+.hero-tagline{
+  font-size:16px;line-height:1.7;color:rgba(240,237,230,0.65);
+  max-width:560px;margin-bottom:40px;
+}
+.hero-meta{
+  display:flex;align-items:center;gap:24px;
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
+}
+.hero-meta span{display:flex;align-items:center;gap:8px;}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--gold);}
+
+/* ── SECTION COMMON ── */
+section{padding:96px 48px;}
+.section-label{
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:40px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';display:block;width:24px;height:1px;background:var(--gold);}
+
+/* ── ABOUT ── */
+.about{border-top:1px solid var(--rule);}
+.about-inner{
+  display:grid;grid-template-columns:1fr 2fr;gap:96px;
+  max-width:1200px;
+}
+.about-left h2{
+  font-family:'Playfair Display',serif;
+  font-size:38px;line-height:1.15;color:var(--cream);
+  position:sticky;top:120px;
+}
+.about-right p{
+  font-size:17px;line-height:1.85;color:rgba(240,237,230,0.72);
+  margin-bottom:24px;
+}
+.about-right p:last-child{margin-bottom:0;}
+.about-right strong{color:var(--cream);font-weight:400;}
+
+/* ── EPISODES ── */
+.episodes{background:#080808;border-top:1px solid var(--rule);}
+.episodes-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:56px;
+}
+.episodes-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:42px;color:var(--cream);
+}
+.ep-count{
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);padding-bottom:6px;
+}
+.episodes-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.ep-card{
+  background:#0e0e0e;
+  transition:background .2s;
+  cursor:pointer;
+}
+.ep-card:hover{background:#141414;}
+.ep-video{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  background:#111;
+}
+.ep-video a{
+  display:block;width:100%;height:100%;
+  position:relative;
+}
+.ep-video img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s ease, opacity .3s;
+}
+.ep-video:hover img{
+  transform:scale(1.03);
+  opacity:0.85;
+}
+.ep-play{
+  position:absolute;
+  inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.2);
+  transition:background .2s;
+}
+.ep-video:hover .ep-play{background:rgba(0,0,0,0.45);}
+.ep-play svg{
+  width:60px;height:60px;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+  transition:transform .2s;
+}
+.ep-video:hover .ep-play svg{transform:scale(1.1);}
+.ep-info{padding:20px 20px 24px;}
+.ep-num{
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.ep-title{
+  font-size:15px;font-weight:400;line-height:1.4;color:var(--cream);
+}
+.ep-title strong{
+  font-weight:500;
+}
+
+/* ── STATS ── */
+.stats{border-top:1px solid var(--rule);}
+.stats-inner{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);
+  max-width:1000px;
+}
+.stat{
+  background:var(--bg);
+  padding:40px 32px;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:52px;color:var(--cream);
+  line-height:1;margin-bottom:8px;
+}
+.stat-num span{font-size:28px;color:var(--gold);}
+.stat-label{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
+  line-height:1.5;
+}
+
+/* ── CONTACT ── */
+.contact{
+  border-top:1px solid var(--rule);
+  background:#080808;
+}
+.contact-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:96px;
+  max-width:1200px;
+}
+.contact h2{
+  font-family:'Playfair Display',serif;
+  font-size:36px;color:var(--cream);margin-bottom:24px;
+}
+.contact p{
+  font-size:15px;line-height:1.7;color:rgba(240,237,230,0.65);
+  margin-bottom:16px;
+}
+.contact a{color:var(--gold);text-decoration:none;}
+.contact a:hover{text-decoration:underline;}
+.playlist-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:24px;
+  padding:14px 28px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all .2s;
+}
+.playlist-btn:hover{
+  background:var(--gold);color:#000;text-decoration:none;
+}
+.playlist-btn svg{width:16px;height:16px;fill:currentColor;}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--rule);
+  padding:32px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:14px;letter-spacing:0.06em;color:var(--cream);
+}
+.footer-logo span{color:var(--gold);}
+.footer-copy{font-size:11px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><span>The Brief</span> — UNHCR</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">UNHCR · Short Form Series</div>
+    <h1>The<br>Brief</h1>
+    <p class="hero-tagline">Inside The United Nations Refugee Agency's weekly press briefings at the Palais des Nations, Geneva — where the world's most pressing humanitarian crises move from the field to the public record.</p>
+    <div class="hero-meta">
+      <span><div class="dot"></div>9 Episodes</span>
+      <span><div class="dot"></div>2024–2025</span>
+      <span><div class="dot"></div>Geneva, Switzerland</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">The Series</div>
+  <div class="about-inner">
+    <div class="about-left">
+      <h2>What happens when truth is spoken in the right room</h2>
+    </div>
+    <div class="about-right">
+      <p>Every week, the corridors of the Palais des Nations fill with the quiet urgency of international diplomacy. Peacocks wander the grounds of Ariana Park. Journalists take their seats. And at the front of the room, UNHCR steps to the microphone.</p>
+      <p><em>The Brief</em> takes viewers inside this iconic Geneva landmark — the beating heart of International Geneva — where the world's most pressing humanitarian crises move from the field to the public record. In rooms where decisions echo far beyond their walls, we follow the people, the process, and the moments that shape how the world understands displacement, statelessness, and refuge.</p>
+      <p>This is not a show about politics. It is a show about <strong>what happens when truth is spoken clearly, in the right room, to the right people — and what changes when it is.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">9</div>
+      <div class="stat-label">Episodes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">122<span>M+</span></div>
+      <div class="stat-label">People forcibly displaced globally</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Crises covered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1<span>°</span></div>
+      <div class="stat-label">Location: Palais des Nations, Geneva</div>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section class="episodes" id="episodes">
+  <div class="episodes-header">
+    <div>
+      <div class="section-label">All Episodes</div>
+      <h2>Season One</h2>
+    </div>
+    <div class="ep-count">9 Episodes · 2024–2025</div>
+  </div>
+  <div class="episodes-grid">
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=XfyDZuv1t1g" target="_blank" title="Watch Episode 01 on YouTube">
+        <img src="https://img.youtube.com/vi/XfyDZuv1t1g/maxresdefault.jpg" alt="Watch Episode 01 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 01</div>
+        <div class="ep-title"><strong>"On the Brink"</strong> — UNHCR Report Reveals Toll of Aid Shortfalls</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=cbpjEtWHtWU" target="_blank" title="Watch Episode 02 on YouTube">
+        <img src="https://img.youtube.com/vi/cbpjEtWHtWU/maxresdefault.jpg" alt="Watch Episode 02 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 02</div>
+        <div class="ep-title">Afghans Forced to Return</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=-cgfubsvlBE" target="_blank" title="Watch Episode 03 on YouTube">
+        <img src="https://img.youtube.com/vi/-cgfubsvlBE/maxresdefault.jpg" alt="Watch Episode 03 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 03</div>
+        <div class="ep-title">Two Years of War in Sudan</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=vYaKVr1RYYE" target="_blank" title="Watch Episode 04 on YouTube">
+        <img src="https://img.youtube.com/vi/vYaKVr1RYYE/maxresdefault.jpg" alt="Watch Episode 04 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 04</div>
+        <div class="ep-title">Refugee Influx in Uganda</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=gUR3EWsZ9wY" target="_blank" title="Watch Episode 05 on YouTube">
+        <img src="https://img.youtube.com/vi/gUR3EWsZ9wY/maxresdefault.jpg" alt="Watch Episode 05 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 05</div>
+        <div class="ep-title">Myanmar Earthquake</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=nEIp1zCbFc4" target="_blank" title="Watch Episode 06 on YouTube">
+        <img src="https://img.youtube.com/vi/nEIp1zCbFc4/maxresdefault.jpg" alt="Watch Episode 06 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 06</div>
+        <div class="ep-title">Refugee Health Crisis Amid Funding Cuts</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=oWg-0McaeJU" target="_blank" title="Watch Episode 07 on YouTube">
+        <img src="https://img.youtube.com/vi/oWg-0McaeJU/maxresdefault.jpg" alt="Watch Episode 07 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 07</div>
+        <div class="ep-title">DRC Funding Crisis</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=_A4rYeC_2Rg" target="_blank" title="Watch Episode 08 on YouTube">
+        <img src="https://img.youtube.com/vi/_A4rYeC_2Rg/maxresdefault.jpg" alt="Watch Episode 08 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 08</div>
+        <div class="ep-title">DRC Crisis Update</div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-video">
+        <a href="https://www.youtube.com/watch?v=3siTOXlW9iw" target="_blank" title="Watch Episode 09 on YouTube">
+        <img src="https://img.youtube.com/vi/3siTOXlW9iw/maxresdefault.jpg" alt="Watch Episode 09 on YouTube" loading="lazy">
+        <div class="ep-play">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <polygon points="32,24 60,40 32,56" fill="white"/>
+        </svg>
+        </div>
+      </a>
+      </div>
+      <div class="ep-info">
+        <div class="ep-num">Episode 09</div>
+        <div class="ep-title">Ukraine Crisis Update</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Submission Information</div>
+  <div class="contact-inner">
+    <div>
+      <h2>About the Production</h2>
+      <p>The Brief is produced by the UNHCR Video Unit, Division of External Relations, based in Geneva, Switzerland.</p>
+      <p>The series documents UNHCR's weekly press briefings at the Palais des Nations — providing access to one of the most important rooms in international humanitarian diplomacy.</p>
+      <p>For media inquiries, screening access, or Emmy submission information, please contact the UNHCR Media Relations team.</p>
+      <a href="https://www.youtube.com/playlist?list=PLtPw-Y91GlmWsHhaI5lfb2_4VhduHvcJM" target="_blank" class="playlist-btn">
+        <svg viewBox="0 0 24 24"><path d="M19.59 12.57L8.57 19.1A.5.5 0 018 18.66V5.34a.5.5 0 01.57-.44l11.02 6.53a.5.5 0 010 .87z"/></svg>
+        View Full Playlist on YouTube
+      </a>
+    </div>
+    <div>
+      <h2>The Series</h2>
+      <p><strong style="color:var(--cream)">Title:</strong> <a href="#">The Brief</a></p>
+      <p><strong style="color:var(--cream)">Network/Platform:</strong> UNHCR — unhcr.org / YouTube</p>
+      <p><strong style="color:var(--cream)">Format:</strong> Short Form Non-Fiction Series</p>
+      <p><strong style="color:var(--cream)">Episodes:</strong> 9</p>
+      <p><strong style="color:var(--cream)">Location:</strong> Palais des Nations, Geneva, Switzerland</p>
+      <p><strong style="color:var(--cream)">Production:</strong> UNHCR Video Unit, Division of External Relations</p>
+      <p><strong style="color:var(--cream)">Eligibility:</strong> 53rd Daytime Emmy Awards — Outstanding Short Form Program</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span>The Brief</span> — UNHCR Video Unit</div>
+  <div class="footer-copy">© UNHCR 2025 · Division of External Relations</div>
+</footer>
+
+</body>
+</html>
